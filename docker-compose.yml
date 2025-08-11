@@ -1,0 +1,44 @@
+version: "3.9"
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_container
+    restart: always
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: db_pustekinfo
+      MYSQL_USER: ata
+      MYSQL_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  redis:
+    image: redis:7.2
+    container_name: redis_container
+    restart: always
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+
+volumes:
+  mysql_data:
+
+# Jalankan di background:
+# docker compose up -d
+# Matikan service:
+# docker compose down
+# Lihat container berjalan:
+# docker ps
+
+# Masuk ke MySQL:
+# docker exec -it mysql_container bash
+# mysql -u ata -p mydb
+
+# Test Redis:
+# docker exec -it redis_container redis-cli
+# SET mykey "Hello Redis"
+# GET mykey
+# PING
